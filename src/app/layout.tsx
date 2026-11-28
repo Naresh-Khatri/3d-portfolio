@@ -59,6 +59,21 @@ export const metadata: Metadata = {
   },
 };
 
+// sameAs = profiles linked in hero/footer
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: config.author,
+  url: config.site,
+  description: config.tagline,
+  sameAs: [
+    config.social.github,
+    config.social.linkedin,
+    config.social.twitter,
+    config.social.instagram,
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -75,6 +90,11 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <link rel="me" href={config.portfoliosHere} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         {process.env.UMAMI_SITE_ID && (
           <Script
             defer
