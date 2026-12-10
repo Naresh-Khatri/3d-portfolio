@@ -7,7 +7,7 @@ import EasterEggs from "@/components/easter-eggs";
 import ElasticCursor from "@/components/ui/ElasticCursor";
 import RadialMenu from "@/components/radial-menu/index";
 import MotionNudge from "@/components/motion-nudge";
-import DomainNotice from "@/components/domain-notice";
+import PromoToast from "@/components/promo-toast";
 import Analytics from "@/components/analytics";
 import { usePerfProfile } from "@/hooks/use-perf-profile";
 
@@ -33,7 +33,7 @@ export default function AppOverlays() {
       {!isResume && !disableDecorative && <ElasticCursor />}
       {isHome && <RadialMenu />}
       {isHome && <MotionNudge />}
-      <DomainNotice />
+      <PromoToast />
       <Analytics />
     </>
   );
