@@ -4,6 +4,7 @@ import * as React from "react";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { usePreloader } from "@/components/preloader";
 
 // all unset (the default) = nothing renders, so forks stay clean
 const title = process.env.NEXT_PUBLIC_PROMO_TITLE;
@@ -12,15 +13,16 @@ const href = process.env.NEXT_PUBLIC_PROMO_URL;
 const icon = process.env.NEXT_PUBLIC_PROMO_ICON;
 // keyed by url -> a new promo shows again for people who closed the last one
 const DISMISS_KEY = `portfolio:promo-dismissed:${href}`;
-const SHOW_AFTER_MS = 12_000;
+const SHOW_AFTER_MS = 4_000; // counted from preloader exit
 
 export default function PromoToast() {
   const pathname = usePathname();
+  const { isLoading } = usePreloader();
   const [show, setShow] = React.useState(false);
   const hidden = !href || !text || (pathname?.startsWith("/resume") ?? false);
 
   React.useEffect(() => {
-    if (hidden) return;
+    if (hidden || isLoading) return;
     try {
       if (localStorage.getItem(DISMISS_KEY) === "1") return;
     } catch {
@@ -28,7 +30,7 @@ export default function PromoToast() {
     }
     const t = setTimeout(() => setShow(true), SHOW_AFTER_MS);
     return () => clearTimeout(t);
-  }, [hidden]);
+  }, [hidden, isLoading]);
 
   const dismiss = () => {
     setShow(false);
