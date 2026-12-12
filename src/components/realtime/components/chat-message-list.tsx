@@ -19,6 +19,7 @@ import { ReactionPicker } from "./reaction-picker";
 import { MessageReactions } from "./message-reactions";
 import { AdminBadge } from "./admin-badge";
 import { DeviceIcon } from "./device-icon";
+import { ChatMarkdown } from "./markdown";
 
 function isSystemMessage(item: ChatItem): item is import("@/contexts/socketio").SystemMessage {
   return "type" in item && item.type === "system";
@@ -273,17 +274,17 @@ const MessageRow = memo(function MessageRow({
             />
           )}
 
-          <p className={cn(
+          <div className={cn(
             "whitespace-pre-wrap break-words leading-[1.375rem] text-sm font-medium",
             THEME.text.primary,
             msg.status === "pending" && "opacity-50",
             msg.status === "failed" && "text-red-500 dark:text-red-400"
           )}>
-            {msg.content}
+            <ChatMarkdown content={msg.content} />
             {msg.editedAt && (
               <span className={cn("text-[10px] ml-1.5 opacity-50 select-none", THEME.text.secondary)}>(edited)</span>
             )}
-          </p>
+          </div>
 
           {msg.status === "failed" && (
             <div className="flex items-center gap-2 mt-0.5 text-xs">

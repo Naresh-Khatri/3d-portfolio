@@ -2,6 +2,7 @@ import React from "react";
 import { cn } from "@/lib/utils";
 import { THEME } from "../constants";
 import { getAvatarUrl } from "@/lib/avatar";
+import { InlineMarkdown } from "./markdown";
 
 interface QuotedMessageProps {
   username: string;
@@ -33,7 +34,7 @@ export const QuotedMessage = ({ username, content, color, avatar, onClickQuote }
       <span className="text-xs font-semibold shrink-0 hover:underline" style={{ color: color || undefined }}>
         @{username}
       </span>
-      <span className={cn("text-xs truncate min-w-0 flex-1", THEME.text.secondary)}>{content}</span>
+      <span className={cn("text-xs truncate min-w-0 flex-1", THEME.text.secondary)}><InlineMarkdown content={content} /></span>
     </button>
   );
 };
